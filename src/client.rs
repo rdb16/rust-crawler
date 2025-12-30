@@ -10,7 +10,7 @@ pub struct HALClient {
 impl HALClient {
     pub fn new() -> HALClient {
         println!("{}", "HALClient::new()");
-        HALClient { base_url: "http://api.archives-ouvertes.fr".to_string() }
+        HALClient { base_url: "http://api.archives-ouvertes.fr/search/".to_string() }
     }
 
     pub fn basic_search(&self, q: &str) ->Result<HALDocs, HALError> {
