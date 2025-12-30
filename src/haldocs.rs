@@ -2,6 +2,7 @@ use crate::haldoc::HALDoc;
 use serde::{ Serialize, Deserialize };
 
 #[derive(Clone, Serialize, Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct Response {
     num_found: i64,
     start: i64,

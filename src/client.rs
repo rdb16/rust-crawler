@@ -10,11 +10,11 @@ pub struct HALClient {
 impl HALClient {
     pub fn new() -> HALClient {
         println!("{}", "HALClient::new()");
-        HALClient { base_url: "http://api.archives-ouvertes.fr/search/".to_string() }
+        HALClient { base_url: "https://api.archives-ouvertes.fr/search/".to_string() }
     }
 
     pub fn basic_search(&self, q: &str) ->Result<HALDocs, HALError> {
-        let url: String = self.base_url.clone() + "?q='" + &q.to_string() + "'&wt=json";
+        let url: String = self.base_url.clone() + "?q=" + &q.to_string() + "&wt=json";
         println!("url: {}", url);
 
         let client = reqwest::blocking::Client::new();

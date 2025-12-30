@@ -3,13 +3,13 @@ use serde::{ Serialize, Deserialize };
 
 #[derive(Clone, Serialize, Deserialize, Debug)]
 pub struct HALDoc {
-    docid: i64,
+    docid: String,
     label_s: Option<String>,
     uri_s: Option<String>
 }
 
 impl HALDoc {
-    pub fn new(docid: i64, label_s: Option<String>, uri_s: Option<String>) -> HALDoc {
+    pub fn new(docid: String, label_s: Option<String>, uri_s: Option<String>) -> HALDoc {
         HALDoc {
             docid,
             label_s,
@@ -17,8 +17,8 @@ impl HALDoc {
         }
     }
 
-    pub fn get_docid(&self) -> i64 {
-        self.docid
+    pub fn get_docid(&self) -> &str {
+        &self.docid
     }
 
     pub fn get_label_s(&self) -> Option<String> {
